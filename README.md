@@ -30,13 +30,12 @@ Run a single test by name:
 dotnet test --filter "FullyQualifiedName~DivisionTests.Divide_OneByThree_DisplaysRepeatingDecimal"
 ```
 
-Run with verbose console output:
-
+Run with html report output:
 ```powershell
-dotnet test --logger "console;verbosity=detailed"
+dotnet test --logger:html
 ```
 
-## Test coverage
+## Test Details
 
 | File | Scenario |
 |---|---|
