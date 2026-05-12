@@ -1,4 +1,4 @@
-# WindowsCalculatorTcoverest
+# WindowsCalculatorTest
 
 End-to-end UI automation test suite for the Windows Calculator (Standard mode), built with [FlaUI](https://github.com/FlaUI/FlaUI) and NUnit on .NET 8.
 
@@ -16,7 +16,7 @@ End-to-end UI automation test suite for the Windows Calculator (Standard mode), 
 - **Windows 10 or 11** — FlaUI UIA3 requires Windows.
 - **[.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8)**
 - **Windows Calculator** installed (it ships with Windows).
-- 
+
 ## Running the tests
 
 ```powershell
@@ -65,4 +65,3 @@ Tests/
 - **No Scientific / Programmer mode** — only Standard mode is exercised. The AutomationIds for other modes differ.
 - **Result precision** — decimal assertions use `Does.StartWith` rather than exact equality because the number of digits shown by the Calculator varies with window width.
 - **Locale** — if the system decimal separator is a comma (`,`) rather than a period (`.`), the `StartsWith("0.3333")` assertions in division tests will fail. The test suite assumes `en-US` or equivalent locale.
-- **Elevation** — tests must run from a non-elevated process; `Application.LaunchStoreApp` fails when the calling process is elevated.
