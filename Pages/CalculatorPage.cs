@@ -21,6 +21,7 @@ public class CalculatorPage
     public string GetResult()
     {
         var element = FindElement("CalculatorResults");
+        Wait.UntilResponsive(element);
         var raw = element.Name ?? string.Empty;
         const string prefix = "Display is ";
         return raw.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
@@ -79,12 +80,15 @@ public class CalculatorPage
         var element = FindElement(automationId);
 
         // Buttons can be transiently disabled (e.g. clearButton briefly during app startup)
-        Retry.WhileFalse(
-            () => element.IsEnabled,
+        Retry.WhileTrue(
+            () => element.IsOffscreen,
             timeout: ElementTimeout,
             interval: PollInterval,
             throwOnTimeout: true);
 
+        Wait.UntilResponsive(element);
+
+        element.Focus();
         element.AsButton().Click();
 
         // Ensure Windows has finished processing the click before the next UI interaction
