@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA / SDET Interview Questions &amp; Answers</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #1a1a2e;
+      line-height: 1.65;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      max-width: 900px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.4rem; }
+    header p  { color: #555; font-size: 0.95rem; }
+
+    .badge {
+      display: inline-block;
+      background: #4361ee;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    section {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid #eef0f4;
+    }
+
+    .section-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+
+    .section-header h2 { font-size: 1rem; font-weight: 600; }
+
+    .section-header .count {
+      margin-left: auto;
+      font-size: 0.78rem; color: #888; font-weight: 500;
+    }
+
+    .qa-list {
+      padding: 0.8rem 1.4rem 1.2rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    details {
+      border-radius: 8px;
+      border: 1px solid #eef0f4;
+      overflow: hidden;
+    }
+
+    details[open] { border-color: #d0d8f0; }
+
+    summary {
+      cursor: pointer;
+      padding: 0.75rem 1rem;
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: #1a1a2e;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      list-style: none;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::before {
+      content: "▶";
+      font-size: 0.6rem;
+      margin-top: 0.3rem;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    details[open] summary::before { transform: rotate(90deg); }
+
+    .answer {
+      padding: 0.65rem 1rem 0.85rem 2.3rem;
+      font-size: 0.89rem;
+      color: #374151;
+      border-top: 1px solid #eef0f4;
+      background: #fafbfd;
+      line-height: 1.7;
+    }
+
+    .answer code {
+      background: #eef0f8;
+      border-radius: 4px;
+      padding: 0.1em 0.35em;
+      font-size: 0.85em;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      color: #4361ee;
+    }
+
+    /* ── colour themes ── */
+    .theme-blue   .section-icon { background: #e8eeff; color: #4361ee; }
+    .theme-blue   summary::before { color: #4361ee; }
+    .theme-blue   details[open] { border-color: #c5d0f7; }
+    .theme-blue   details[open] summary { background: #f0f3ff; }
+
+    .theme-teal   .section-icon { background: #e6f7f5; color: #0d9488; }
+    .theme-teal   summary::before { color: #0d9488; }
+    .theme-teal   details[open] { border-color: #99ddd8; }
+    .theme-teal   details[open] summary { background: #f0faf9; }
+
+    .theme-purple .section-icon { background: #f3eeff; color: #7c3aed; }
+    .theme-purple summary::before { color: #7c3aed; }
+    .theme-purple details[open] { border-color: #c4b5fd; }
+    .theme-purple details[open] summary { background: #f8f4ff; }
+
+    .theme-orange .section-icon { background: #fff4e6; color: #ea6c00; }
+    .theme-orange summary::before { color: #ea6c00; }
+    .theme-orange details[open] { border-color: #fcd3a0; }
+    .theme-orange details[open] summary { background: #fffaf3; }
+
+    .theme-red    .section-icon { background: #fff0f0; color: #dc2626; }
+    .theme-red    summary::before { color: #dc2626; }
+    .theme-red    details[open] { border-color: #fca5a5; }
+    .theme-red    details[open] summary { background: #fff5f5; }
+
+    .theme-green  .section-icon { background: #edfcf2; color: #16a34a; }
+    .theme-green  summary::before { color: #16a34a; }
+    .theme-green  details[open] { border-color: #86efac; }
+    .theme-green  details[open] summary { background: #f3fdf6; }
+
+    .theme-pink   .section-icon { background: #fef0f6; color: #db2777; }
+    .theme-pink   summary::before { color: #db2777; }
+    .theme-pink   details[open] { border-color: #f9a8d4; }
+    .theme-pink   details[open] summary { background: #fff5f9; }
+
+    .theme-gray   .section-icon { background: #f3f4f6; color: #374151; }
+    .theme-gray   summary::before { color: #374151; }
+    .theme-gray   details[open] { border-color: #d1d5db; }
+    .theme-gray   details[open] summary { background: #f9fafb; }
+
+    .tip-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 8px 8px 0;
+      padding: 0.9rem 1.2rem;
+      margin: 0 1.4rem 1.2rem;
+      font-size: 0.87rem;
+      color: #78350f;
+    }
+
+    .tip-box strong { color: #92400e; }
+
+    footer {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #aaa;
+    }
+
+    /* ── code blocks inside answers ── */
+    .answer pre {
+      background: #f4f6fb;
+      border: 1px solid #e0e4f0;
+      border-radius: 6px;
+      padding: 0.65rem 0.9rem;
+      margin: 0.55rem 0 0.2rem;
+      font-size: 0.81em;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+    .answer pre code {
+      background: none;
+      padding: 0;
+      color: #1a1a2e;
+      font-size: 1em;
+    }
+
+    /* ── sidebar navigation ── */
+    html { scroll-behavior: smooth; }
+    body { padding-left: 256px; }
+
+    .sidebar {
+      position: fixed;
+      left: 0; top: 0;
+      width: 240px;
+      height: 100vh;
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid #e8eaef;
+      box-shadow: 3px 0 16px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      z-index: 200;
+      scrollbar-width: thin;
+      scrollbar-color: #d1d5db transparent;
+    }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+
+    .nav-brand {
+      padding: 1.1rem 1.1rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #4361ee;
+      border-bottom: 1px solid #eef0f4;
+      flex-shrink: 0;
+    }
+
+    details.nav-group { border-bottom: 1px solid #eef0f4; }
+
+    details.nav-group > summary {
+      cursor: pointer;
+      padding: 0.52rem 1.1rem;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #999;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      transition: color 0.12s;
+    }
+    details.nav-group > summary:hover { color: #555; }
+    details.nav-group > summary::-webkit-details-marker { display: none; }
+    details.nav-group > summary::after {
+      content: "▾";
+      font-size: 0.72rem;
+      color: #ccc;
+      transition: transform 0.18s ease;
+    }
+    details.nav-group[open] > summary::after { transform: rotate(-180deg); }
+
+    .nav-links { padding: 0.25rem 0 0.6rem; }
+
+    .nav-link {
+      display: block;
+      padding: 0.3rem 1rem 0.3rem 1.2rem;
+      font-size: 0.79rem;
+      color: #555;
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      line-height: 1.4;
+      transition: color 0.12s, background 0.12s, border-color 0.12s;
+    }
+    .nav-link:hover {
+      color: #4361ee;
+      background: #f0f3ff;
+      border-left-color: #c5d0f7;
+    }
+    .nav-link.active {
+      color: #4361ee;
+      font-weight: 600;
+      background: #f0f3ff;
+      border-left-color: #4361ee;
+    }
+
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      body { padding-left: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="sidebar" id="main-nav">
+  <div class="nav-brand">Contents</div>
+
+  <details class="nav-group" open>
+    <summary>Code-Specific</summary>
+    <div class="nav-links">
+      <a class="nav-link" href="#page-object-model">Page Object Model</a>
+      <a class="nav-link" href="#flaui-ui-automation">FlaUI &amp; UI Automation</a>
+      <a class="nav-link" href="#maui-ui-automation">MAUI UI Automation</a>
+      <a class="nav-link" href="#reliability-flakiness">Reliability &amp; Flakiness</a>
+      <a class="nav-link" href="#test-isolation-design">Test Isolation &amp; Design</a>
+      <a class="nav-link" href="#nunit-specifics">NUnit Specifics</a>
+      <a class="nav-link" href="#data-driven-testing">Data-Driven Testing</a>
+      <a class="nav-link" href="#error-handling-gaps">Error Handling &amp; Gaps</a>
+      <a class="nav-link" href="#likely-followups">Likely Follow-ups</a>
+    </div>
+  </details>
+
+  <details class="nav-group" open>
+    <summary>General QA / SDET</summary>
+    <div class="nav-links">
+      <a class="nav-link" href="#testing-fundamentals">Testing Fundamentals</a>
+      <a class="nav-link" href="#test-automation">Test Automation</a>
+      <a class="nav-link" href="#sdet-technical">SDET / Technical</a>
+      <a class="nav-link" href="#cicd-process">CI/CD &amp; Process</a>
+      <a class="nav-link" href="#bug-reporting-quality">Bug Reporting &amp; Quality</a>
+      <a class="nav-link" href="#coding-problem-solving">Coding &amp; Problem Solving</a>
+      <a class="nav-link" href="#csharp-fundamentals">C# Fundamentals</a>
+      <a class="nav-link" href="#behavioural-general">Behavioural</a>
+    </div>
+  </details>
+
+  <details class="nav-group" open>
+    <summary>Dental AI Role</summary>
+    <div class="nav-links">
+      <a class="nav-link" href="#dental-domain-product">Domain &amp; Product</a>
+      <a class="nav-link" href="#dental-ai-transcription">AI &amp; Transcription</a>
+      <a class="nav-link" href="#dental-audio-input">Audio &amp; Input Quality</a>
+      <a class="nav-link" href="#dental-compliance-privacy">Compliance &amp; Privacy</a>
+      <a class="nav-link" href="#dental-reliability-performance">Reliability &amp; Performance</a>
+      <a class="nav-link" href="#dental-clinical-document">Clinical Document Quality</a>
+      <a class="nav-link" href="#dental-strategy-process">Strategy &amp; Process</a>
+      <a class="nav-link" href="#dental-behavioural">Behavioural</a>
+    </div>
+  </details>
+
+  <details class="nav-group" open>
+    <summary>Questions to Ask</summary>
+    <div class="nav-links">
+      <a class="nav-link" href="#questions-product-technology">Product &amp; Technology</a>
+      <a class="nav-link" href="#questions-team-role">Team &amp; Role</a>
+      <a class="nav-link" href="#questions-quality-process">Quality &amp; Process</a>
+      <a class="nav-link" href="#questions-company-growth">Company &amp; Growth</a>
+      <a class="nav-link" href="#questions-closing-culture">Closing &amp; Culture</a>
+    </div>
+  </details>
+</nav>
+
+<header>
+  <div class="badge">Interview Prep</div>
+  <h1>QA &amp; SDET Interview Questions &amp; Answers</h1>
+  <p>Based on the Windows Calculator FlaUI automation solution &mdash; click any question to reveal the answer</p>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     PART 1 — CODE-SPECIFIC
+     ══════════════════════════════════════════ -->
+
+  <section class="theme-blue">
+    <div class="section-header">
+      <div class="section-icon">&#128196;</div>
+      <h2 id="page-object-model">Page Object Model</h2>
+      <span class="count">4 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>Why did you use the Page Object pattern? What problem does it solve?</summary>
+        <div class="answer">It separates UI interaction code (how to click a button, read a result) from test logic (what to assert). If the UI changes, you update one place — the page object — rather than every test. It also makes tests readable: they express intent (<em>EnterNumber, ClickPlus</em>) rather than low-level mechanics.</div>
+      </details>
+
+      <details>
+        <summary>How would you extend <code>CalculatorPage</code> if you needed to support Scientific mode as well?</summary>
+        <div class="answer">Create a <code>ScientificCalculatorPage</code> that inherits from <code>CalculatorPage</code> and adds methods for scientific-specific buttons (sin, cos, log, etc.). The fixture's <code>SetUp</code> would need a mode-switch step to navigate to Scientific mode before tests run.</div>
+      </details>
+
+      <details>
+        <summary>What is the difference between a Page Object and a Screen Object?</summary>
+        <div class="answer">They are effectively the same concept under different names. "Screen Object" is the mobile-testing term (iOS/Android), where screens are the navigational unit instead of web pages. The pattern is identical: encapsulate all interactions with a single UI view in one class.</div>
+      </details>
+
+      <details>
+        <summary>How does separating selectors from test logic improve maintainability?</summary>
+        <div class="answer">When a selector changes (e.g., an <code>AutomationId</code> is renamed), you fix it in one place rather than hunting through every test. Tests also become easier to read because they describe behaviour, not low-level UI mechanics.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-teal">
+    <div class="section-header">
+      <div class="section-icon">&#128295;</div>
+      <h2 id="flaui-ui-automation">FlaUI &amp; UI Automation</h2>
+      <span class="count">5 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>Why did you choose <code>AutomationId</code> over <code>Name</code> or XPath for element selectors?</summary>
+        <div class="answer"><code>AutomationId</code> is set by developers in XAML and does not change with locale, theme, or display language. <code>Name</code> is user-facing text that can be localised or vary between OS versions. XPath does not exist in UIA; positional selectors break whenever the UI layout changes.</div>
+      </details>
+
+      <details>
+        <summary>What is UIA3, and why did you choose it over UIA2?</summary>
+        <div class="answer">UIA3 is the modern Windows UI Automation API backed by COM interfaces. UIA2 is an older .NET-wrapper layer. UIA3 offers better performance, richer control patterns, and is the recommended API for UWP apps like Calculator.</div>
+      </details>
+
+      <details>
+        <summary>What is the UWP XAML automation tree, and why does it need time to "inflate" after launch?</summary>
+        <div class="answer">The UWP process starts and the window handle (HWND) is created before the XAML rendering engine has finished building the visual and automation tree. FlaUI can get the main window immediately, but buttons do not yet exist in the tree. Polling with a timeout gives the XAML engine time to finish inflating.</div>
+      </details>
+
+      <details>
+        <summary>What does <code>Wait.UntilResponsive</code> actually check under the hood?</summary>
+        <div class="answer">It calls the Windows <code>WaitForInputIdle</code> API, which blocks until the UI thread's message queue has no pending input messages — meaning the UI is idle and ready to process the next interaction.</div>
+      </details>
+
+      <details>
+        <summary>How does FlaUI differ from tools like Selenium or WinAppDriver?</summary>
+        <div class="answer">Selenium drives browsers via the WebDriver HTTP protocol. WinAppDriver is Microsoft's WebDriver-compatible server for Windows apps. FlaUI is a direct .NET wrapper over the Windows UI Automation COM API — no HTTP server or protocol overhead — giving lower-level control and faster execution for desktop-only scenarios, but it is Windows-specific.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-blue">
+    <div class="section-header">
+      <div class="section-icon">&#128241;</div>
+      <h2 id="maui-ui-automation">MAUI UI Automation</h2>
+      <span class="count">7 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>What frameworks would you use to automate UI tests for a MAUI application, and why?</summary>
+        <div class="answer">The primary options are <strong>Appium</strong> (cross-platform, uses the WebDriver protocol — UIAutomator2 on Android, XCUITest on iOS, WinAppDriver on Windows), <strong>WinAppDriver</strong> directly for Windows-only coverage, and <strong>FlaUI</strong> for Windows MAUI apps since they run on WinUI 3 and expose a full UIA accessibility tree. For a genuinely cross-platform suite, Appium is the practical choice because one test API targets all four platforms; FlaUI gives deeper Windows-only control but requires a separate mobile strategy.</div>
+      </details>
+
+      <details>
+        <summary>MAUI's <code>AutomationId</code> property maps to different platform-specific identifiers on each OS — what are they, and how does that affect your selector strategy?</summary>
+        <div class="answer">Setting <code>AutomationId</code> in MAUI XAML maps to: <strong>iOS/macOS</strong> → <code>AccessibilityIdentifier</code>, <strong>Android</strong> → <code>ContentDescription</code> (or optionally a tagged resource id), <strong>Windows</strong> → <code>AutomationProperties.AutomationId</code> (the same UIA property FlaUI uses). The selector strategy stays the same across all platforms — always use <code>AutomationId</code> in XAML rather than display text — but you need to verify the mapping on each platform with a tool like Appium Inspector or Accessibility Inspector before committing to a value.</div>
+      </details>
+
+      <details>
+        <summary>Could you use FlaUI to test a MAUI Windows app? What are the trade-offs versus using Appium?</summary>
+        <div class="answer">Yes. A MAUI Windows app runs as a native WinUI 3 process and exposes a full UIA3 accessibility tree, so FlaUI attaches and drives it exactly as it does a UWP or WPF app. The trade-off: FlaUI is Windows-only, so a MAUI test suite written with it cannot run on Android or iOS — you end up maintaining two separate automation codebases. Appium provides one consistent API across all four MAUI targets. Use FlaUI if Windows is the only shipping platform; use Appium if cross-platform parity is a requirement.</div>
+      </details>
+
+      <details>
+        <summary>How would you structure a cross-platform Page Object so the same test logic works on Android, iOS, and Windows without duplicating code?</summary>
+        <div class="answer">Use a shared Page Object layer that calls only the Appium <code>IWebDriver</code> API and sets <code>AutomationId</code>-based locators. Platform differences live in the test fixture's driver setup (desired capabilities per platform), not in the Page Objects. For genuinely divergent platform behaviour (e.g., a Back button that exists on Android but not iOS), extract a small platform-strategy abstraction or a conditional helper inside the Page Object rather than forking the test. The Page Object surface itself stays identical across platforms.</div>
+      </details>
+
+      <details>
+        <summary>How does the MVVM pattern in MAUI affect testability, and how does that complement UI automation?</summary>
+        <div class="answer">ViewModels are plain C# with no platform imports — they expose <code>ICommand</code>, <code>ObservableCollection</code>, and <code>INotifyPropertyChanged</code> and are fully testable with NUnit and mocked services, no device or emulator required. This covers business logic fast and cheaply at the unit level. UI automation then only needs to cover what MVVM cannot: rendering fidelity, navigation transitions, gesture handling, and real platform integration. A well-structured MAUI project needs far fewer UI tests than one built with code-behind because the ViewModel layer is already covered.</div>
+      </details>
+
+      <details>
+        <summary>How do you test platform-specific code guarded by <code>#if ANDROID</code> or <code>#if IOS</code> preprocessor directives?</summary>
+        <div class="answer">Preprocessor branches compile away on other platforms, so unit tests running on the host OS will never exercise them. The mitigation has two layers: (1) abstract platform-specific behaviour behind an interface (e.g., <code>IPermissionService</code>) and inject a test double in unit tests; (2) write integration or UI tests that run on the actual platform for any path that cannot be abstracted. Mark those tests with a platform tag and include them only in the relevant CI agent — Android tests run on an Android emulator agent, iOS tests on a macOS agent with Simulator.</div>
+      </details>
+
+      <details>
+        <summary>What are the biggest CI challenges for a MAUI UI test suite that targets all four platforms?</summary>
+        <div class="answer">Each platform requires a different agent: a macOS agent for iOS Simulator (Xcode licence), a macOS or Linux agent for Android emulator, and a Windows agent with an interactive desktop session for the Windows target. macOS agents are the most expensive and the iOS Simulator only runs on macOS. Cold start times for Android and iOS emulators are long (60–120 s). The practical approach is to run Windows and Android tests on every PR (cheaper, faster) and gate iOS tests to nightly or pre-release builds. Always pin emulator/OS versions in CI to prevent environment drift causing phantom failures.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-purple">
+    <div class="section-header">
+      <div class="section-icon">&#9881;</div>
+      <h2 id="reliability-flakiness">Reliability &amp; Flakiness</h2>
+      <span class="count">7 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>Why do you poll with <code>Retry.WhileNull</code> instead of a fixed <code>Thread.Sleep</code>?</summary>
+        <div class="answer">A fixed sleep always waits the full duration even when the element appears quickly, slowing down the suite unnecessarily. Polling exits as soon as the condition is met — fast on fast machines and still correct on slow ones.</div>
+      </details>
+
+      <details>
+        <summary>Why do you pass <code>ignoreException: true</code> in <code>Retry.WhileNull</code>? What exceptions are you swallowing, and is that safe?</summary>
+        <div class="answer">During UWP XAML inflation, COM calls into the automation tree can throw <code>COMException</code> or <code>ElementNotAvailableException</code> when the tree is partially built. These are transient — the element will exist shortly. Swallowing them is safe here because the outer timeout guarantees we eventually fail hard if the element never appears.</div>
+      </details>
+
+      <details>
+        <summary>Why do you check <code>IsOffscreen</code> before clicking? What scenario does that guard against?</summary>
+        <div class="answer">Immediately after app launch some elements exist in the automation tree but are not yet visible on screen. Clicking an offscreen element can silently fail or produce no result. Polling until <code>IsOffscreen == false</code> ensures the element is actually rendered before the click.</div>
+      </details>
+
+      <details>
+        <summary>Why call <code>Wait.UntilInputIsProcessed()</code> after each click?</summary>
+        <div class="answer">A button click posts a message to the UI thread's message queue. If the next interaction arrives before the first is fully processed, the UI can end up in an unexpected state. <code>UntilInputIsProcessed</code> drains the queue so each call sees a fully updated UI.</div>
+      </details>
+
+      <details>
+        <summary>You use <code>clearButton</code> presence as a UI-ready gate in <code>SetUp</code> — why that element specifically?</summary>
+        <div class="answer"><code>clearButton</code> is only present in the automation tree once Standard mode has fully rendered. It is a reliable indicator that the whole UI is ready. A simpler check (e.g., just waiting for the window) would pass too early, before buttons are interactable.</div>
+      </details>
+
+      <details>
+        <summary>What are the biggest causes of flaky UI tests and how do you fix them?</summary>
+        <div class="answer">Timing issues (fixed sleeps instead of explicit waits), shared state between tests (one test leaves the app dirty), environment dependencies (screen resolution, OS locale), and fragile selectors (text-based rather than ID-based). Fix with polling waits, per-test isolation, stable <code>AutomationId</code> selectors, and retry mechanisms for known transient failures.</div>
+      </details>
+
+      <details>
+        <summary>If this test suite ran in CI and failed intermittently, how would you diagnose it?</summary>
+        <div class="answer">Check whether failures cluster on specific tests (suggests state leak) or are random across the suite (suggests timing or environment). Add screenshots or screen recordings on failure. Check if the CI agent has a real interactive desktop session — this suite requires one. Add verbose logging to fixture <code>SetUp</code> to see exactly how far initialisation gets.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-orange">
+    <div class="section-header">
+      <div class="section-icon">&#128221;</div>
+      <h2 id="test-isolation-design">Test Isolation &amp; Design</h2>
+      <span class="count">8 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>Why does each test launch a fresh Calculator process rather than reusing one instance?</summary>
+        <div class="answer">It guarantees tests are completely independent. If one test leaves the Calculator in a bad state (wrong mode, error displayed, partial expression), it cannot affect subsequent tests. Debugging failures is also simpler because every test starts from a guaranteed clean state.</div>
+      </details>
+
+      <details>
+        <summary>What is the cost/benefit trade-off of per-test process isolation vs. shared app state?</summary>
+        <div class="answer">Cost: ~2 s launch overhead per test — a suite of 100 tests spends ~3 minutes just on launch/close cycles. Benefit: complete independence — no shared-state bugs, no ordering dependencies, failures are fully localised. For a small suite the isolation is worth it; for a large suite you would switch to <code>[OneTimeSetUp]</code> with a <code>ClickClear</code> reset between tests.</div>
+      </details>
+
+      <details>
+        <summary>Why do the decimal tests assert a prefix (<code>Does.StartWith</code>) rather than the exact string?</summary>
+        <div class="answer">The exact number of decimal digits displayed depends on the window width and the Calculator version. Asserting the full string would cause tests to fail in environments with a different display configuration. The prefix (e.g., <code>"0.3333"</code>) is sufficient to prove mathematical correctness while tolerating display variation.</div>
+      </details>
+
+      <details>
+        <summary>Why does the divide-by-zero test use an OR assertion (<code>"divide by zero"</code> or <code>"undefined"</code>)?</summary>
+        <div class="answer">Different versions of Windows Calculator display different error strings for division by zero. The OR makes the assertion version-agnostic while still verifying that an error string (not a number) is shown.</div>
+      </details>
+
+      <details>
+        <summary>How would you parallelise these tests if the suite grew to hundreds of cases?</summary>
+        <div class="answer">Add <code>[assembly: Parallelizable(ParallelScope.All)]</code>. Because each test already launches its own Calculator process, they are naturally independent. The main constraint is that parallel UI tests each need their own desktop session — achievable with multiple CI agents or virtual desktops.</div>
+      </details>
+
+      <details>
+        <summary>How would you handle Calculator opening in a mode other than Standard?</summary>
+        <div class="answer">Add a mode-detection step in <code>SetUp</code> after the UI-ready gate. Find the mode label element and check its value; if it is not Standard, click the hamburger menu and navigate there before proceeding. Alternatively, kill any existing Calculator process before launch to ensure a clean start.</div>
+      </details>
+
+      <details>
+        <summary>Why is the Calculator launched and closed for every single test? What is the downside of this approach?</summary>
+        <div class="answer">It provides full isolation — every test starts with a guaranteed clean app state, so no test can be affected by a previous one's actions. The downside is performance: each launch/close cycle costs ~2 seconds. For 8 tests this is acceptable; for hundreds of tests the cumulative overhead becomes a significant problem.</div>
+      </details>
+
+      <details>
+        <summary>How would you change the fixture so the Calculator is opened only once per test class? What NUnit attribute enables this, and what extra cleanup would each test need?</summary>
+        <div class="answer">Move the app launch and close from <code>[SetUp]</code>/<code>[TearDown]</code> into <code>[OneTimeSetUp]</code>/<code>[OneTimeTearDown]</code>. Because the app is now shared, each test (or a lightweight <code>[SetUp]</code> method) must call <code>Calc.ClickClear()</code> to reset the display before running, otherwise state from a previous test leaks in.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-green">
+    <div class="section-header">
+      <div class="section-icon">&#9881;</div>
+      <h2 id="nunit-specifics">NUnit Specifics</h2>
+      <span class="count">5 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>What is the role of <code>[SetUp]</code> and <code>[TearDown]</code> in NUnit, and why are they on the base class?</summary>
+        <div class="answer"><code>[SetUp]</code> runs before each test method; <code>[TearDown]</code> runs after. Placing them on the base class means all subclasses automatically get the launch/close lifecycle without duplicating code. NUnit calls base-class setup and teardown methods in the correct order automatically.</div>
+      </details>
+
+      <details>
+        <summary>Why is <code>CalculatorFixture</code> abstract?</summary>
+        <div class="answer">It is never meant to be instantiated directly or run as a standalone test fixture — it only provides shared infrastructure. Making it abstract prevents NUnit from discovering and attempting to run it as a test class, and signals to other developers that it must be subclassed.</div>
+      </details>
+
+      <details>
+        <summary>What happens if <code>SetUp</code> throws — does <code>TearDown</code> still run?</summary>
+        <div class="answer">Yes. NUnit always runs <code>TearDown</code> (if <code>SetUp</code> at least started) to give the fixture a chance to clean up resources. In this suite, <code>TearDown</code> wraps <code>App.Close()</code> in a try/catch so a failed <code>SetUp</code> does not cause a secondary exception that obscures the original failure.</div>
+      </details>
+
+      <details>
+        <summary>How would you run a single test from the command line?</summary>
+        <div class="answer"><code>dotnet test --filter "FullyQualifiedName~DivisionTests.Divide_OneByThree_DisplaysRepeatingDecimal"</code>. The <code>~</code> operator means "contains", so you can also filter by class name alone: <code>--filter "FullyQualifiedName~DivisionTests"</code>.</div>
+      </details>
+
+      <details>
+        <summary>What is the difference between <code>[SetUp]</code> and <code>[OneTimeSetUp]</code>?</summary>
+        <div class="answer"><code>[SetUp]</code> runs before every individual test method in the class. <code>[OneTimeSetUp]</code> runs once before all tests in the class. Use <code>[SetUp]</code> for cheap per-test resets (e.g., clearing state) and <code>[OneTimeSetUp]</code> for expensive one-off initialisation (e.g., launching an application or seeding a database).</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-teal">
+    <div class="section-header">
+      <div class="section-icon">&#128202;</div>
+      <h2 id="data-driven-testing">Data-Driven Testing</h2>
+      <span class="count">6 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>How would you refactor <code>AdditionTests</code> to use <code>[TestCase]</code>? Which test in the class doesn't fit the pattern, and why?</summary>
+        <div class="answer">Three of the four tests share the same structure — enter two numbers, click plus, assert. Collapse them into one parameterised method:
+<pre><code>[TestCase("2",   "3",   "5")]
+[TestCase("123", "456", "579")]
+[TestCase("42",  "0",   "42")]
+public void Add_ReturnsCorrectSum(string a, string b, string expected)
+{
+    Calc.EnterNumber(a);
+    Calc.ClickPlus();
+    Calc.EnterNumber(b);
+    Calc.ClickEquals();
+    Assert.That(Calc.GetResult(), Is.EqualTo(expected));
+}</code></pre>
+        <code>Add_ThreeNumbersChained</code> does not fit: it calls <code>ClickPlus</code> twice to trigger a mid-sequence evaluation, so its interaction sequence is structurally different. Keep it as a standalone test.</div>
+      </details>
+
+      <details>
+        <summary>What is the difference between <code>[TestCase]</code> and <code>[TestCaseSource]</code>? When would you choose each?</summary>
+        <div class="answer"><code>[TestCase]</code> takes literal compile-time values directly in the attribute — ideal for a small fixed set of simple types. <code>[TestCaseSource]</code> points to a named field, property, or method that returns <code>IEnumerable</code>, which supports complex objects, runtime-computed data, and reuse across multiple test methods. Rule of thumb: <code>[TestCase]</code> for 2–6 simple rows; <code>[TestCaseSource]</code> once data is large, shared, or needs to be built at runtime.
+<pre><code>private static readonly object[] DivisionCases =
+{
+    new object[] { "10", "2", "5" },
+    new object[] { "6",  "3", "2" },
+};
+
+[TestCaseSource(nameof(DivisionCases))]
+public void Divide_EvenDivision_ReturnsWholeNumber(
+    string dividend, string divisor, string expected) { ... }</code></pre></div>
+      </details>
+
+      <details>
+        <summary>How does NUnit name data-driven test cases by default, and how would you make those names more readable?</summary>
+        <div class="answer">NUnit auto-generates names by appending the parameter values: <code>Add_ReturnsCorrectSum("2","3","5")</code>. For more descriptive names use <code>TestCaseData</code> with <code>.SetName()</code>, or add the <code>TestName</code> named parameter on each <code>[TestCase]</code>:
+<pre><code>// Option A — TestCaseData
+private static IEnumerable&lt;TestCaseData&gt; AdditionCases()
+{
+    yield return new TestCaseData("2",   "3",   "5")
+        .SetName("Add_2_plus_3_equals_5");
+    yield return new TestCaseData("123", "456", "579")
+        .SetName("Add_123_plus_456_equals_579");
+}
+
+// Option B — inline TestName
+[TestCase("2", "3", "5", TestName = "Add_2_plus_3_equals_5")]</code></pre>
+        Readable names matter in CI reports: <code>Add_ReturnsCorrectSum("2","3","5")</code> tells you less at a glance than <code>Add_2_plus_3_equals_5</code>.</div>
+      </details>
+
+      <details>
+        <summary>The division tests mix exact assertions and <code>Does.StartWith</code> for repeating decimals — how do you handle mixed assertion styles in one data-driven method?</summary>
+        <div class="answer">Three options in order of preference:
+        <br><br>
+        <strong>Option A (cleanest) — split into two methods</strong>, one for exact results and one for prefix results. Each method has a single clear assertion strategy and a clear name.
+        <br><br>
+        <strong>Option B — always assert <code>Does.StartWith</code></strong>. Since <code>"5"</code> starts with <code>"5"</code>, this technically works for all rows, but you lose strictness on exact cases (you'd miss a result of <code>"5.0"</code>).
+        <br><br>
+        <strong>Option C — pass an assertion action via <code>TestCaseData</code></strong>:
+<pre><code>yield return new TestCaseData("10", "2",
+    (Action&lt;string&gt;)(r =&gt; Assert.That(r, Is.EqualTo("5"))))
+    .SetName("Divide_10_by_2");
+yield return new TestCaseData("1", "3",
+    (Action&lt;string&gt;)(r =&gt; Assert.That(r, Does.StartWith("0.3333"))))
+    .SetName("Divide_1_by_3_repeating");
+
+public void Divide_ReturnsCorrectResult(
+    string a, string b, Action&lt;string&gt; assertResult) { ... }</code></pre>
+        Option C is fully flexible but adds complexity — use it only when Option A would create too much duplication.</div>
+      </details>
+
+      <details>
+        <summary>Should the divide-by-zero test be folded into the same data-driven method as the arithmetic cases?</summary>
+        <div class="answer">No — and this is an important design point. The divide-by-zero case tests an <em>error path</em> with a structurally different assertion (<code>Contain("divide by zero").Or.Contain("undefined")</code>), while the other cases test arithmetic correctness. Forcing it into the same method requires a conditional flag parameter, which leaks assertion logic into the test data and makes failures harder to read. The right call is to keep error-path tests as standalone methods — they document distinct behaviour, and their failure messages are unambiguous. A data-driven method should have one assertion strategy.</div>
+      </details>
+
+      <details>
+        <summary>What is <code>TestCaseData</code> and what extra capabilities does it provide over a plain <code>[TestCase]</code> attribute?</summary>
+        <div class="answer"><code>TestCaseData</code> is a fluent builder that configures a single test case beyond just its parameter values:
+<pre><code>yield return new TestCaseData("5", "0")
+    .SetName("Divide_ByZero_ShowsError")
+    .SetDescription("Error path: UI must not crash")
+    .Ignore("Calculator updated — error string changed, revisit");
+
+// For non-UI code under test you can also declare expected exceptions:
+yield return new TestCaseData(0)
+    .Throws(typeof(DivideByZeroException))
+    .SetName("Divide_ByZero_Throws");</code></pre>
+        <code>.SetName</code> and <code>.SetDescription</code> improve CI reports. <code>.Ignore(reason)</code> lets you quarantine a specific failing row without disabling the whole method — useful when one input is known-broken while the rest still pass.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-red">
+    <div class="section-header">
+      <div class="section-icon">&#128683;</div>
+      <h2 id="error-handling-gaps">Error Handling &amp; Gaps</h2>
+      <span class="count">5 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>In <code>TearDown</code>, you swallow all exceptions from <code>App.Close()</code>. Is that always the right call?</summary>
+        <div class="answer">For cleanup methods, generally yes. If <code>App.Close()</code> fails (e.g., the process already exited), re-throwing from <code>TearDown</code> would mask the original test failure with a cleanup error, making diagnosis much harder. Swallowing is correct here; you could log the exception if visibility is needed.</div>
+      </details>
+
+      <details>
+        <summary><code>GetResult()</code> returns an empty string if <code>element.Name</code> is null — should that ever assert instead?</summary>
+        <div class="answer">Arguably yes. A null <code>Name</code> suggests the element was found but has no accessible text, which likely indicates a problem in test setup or the app. Returning an empty string silently leads to a confusing assertion failure ("Expected '5' but got ''") without revealing the real cause. Throwing an <code>InvalidOperationException</code> with a clear message would be more debuggable.</div>
+      </details>
+
+      <details>
+        <summary>There are no subtraction or multiplication tests — was that intentional? How would you prioritise coverage?</summary>
+        <div class="answer">For a sample submission it is reasonable to demonstrate the pattern with two operations. In a real suite, all four basic operations should have at least a happy-path test. Beyond that, prioritise by risk: edge cases (overflow, very large numbers, chained operations) based on where bugs are most likely to occur.</div>
+      </details>
+
+      <details>
+        <summary>There is no negative number input — how would <code>EnterNumber</code> need to change to support it?</summary>
+        <div class="answer"><code>EnterNumber</code> currently only accepts digit characters. To support negatives, enter the absolute value first, then click the negate button (<code>AutomationId: "negateButton"</code>). Alternatively, handle a leading <code>'-'</code> character in <code>EnterNumber</code> by clicking negate after the digits.</div>
+      </details>
+
+      <details>
+        <summary>What would you add next to this suite if given another day?</summary>
+        <div class="answer"><code>SubtractionTests</code> and <code>MultiplicationTests</code> for full operation coverage, negative number tests using the negate button, large number overflow tests, <code>[TestCase]</code> parameterisation to replace groups of similar tests, and a screenshot-on-failure hook in <code>TearDown</code> for easier CI debugging.</div>
+      </details>
+
+    </div>
+  </section>
+
+<!-- ══════════════════════════════════════════
+     PART 2 — GENERAL QA / SDET
+     ══════════════════════════════════════════ -->
+
+  <section class="theme-blue">
+    <div class="section-header">
+      <div class="section-icon">&#128218;</div>
+      <h2 id="testing-fundamentals">Testing Fundamentals</h2>
+      <span class="count">8 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>What is the difference between verification and validation?</summary>
+        <div class="answer">Verification asks "are we building the product right?" — checking the software conforms to its specification. Validation asks "are we building the right product?" — checking it meets actual user needs. Verification is typically static (reviews, inspections); validation requires running the software against real requirements.</div>
+      </details>
+
+      <details>
+        <summary>Explain the test pyramid. Where does your Calculator solution sit on it?</summary>
+        <div class="answer">The pyramid has unit tests at the base (fast, many), integration tests in the middle, and UI/E2E tests at the top (slow, few). The Calculator suite sits at the top — it is pure UI automation with no lower-level tests beneath it. That is appropriate for validating the full user experience but means it is slower and more environment-sensitive than lower-level tests.</div>
+      </details>
+
+      <details>
+        <summary>What is the difference between functional, regression, smoke, and sanity testing?</summary>
+        <div class="answer"><strong>Functional:</strong> verifying features work as specified. <strong>Regression:</strong> re-running existing tests after a change to catch breakage. <strong>Smoke:</strong> a shallow pass over critical paths to confirm the build is worth testing further. <strong>Sanity:</strong> a quick, targeted check of a specific area after a fix, without running the full suite.</div>
+      </details>
+
+      <details>
+        <summary>When would you choose manual testing over automation?</summary>
+        <div class="answer">When the test involves subjective judgement (visual design, usability), when it is a one-off exploratory session, when the feature is too unstable to write reliable automation, or when the ROI of automation is low — the test runs rarely and is quick to execute manually.</div>
+      </details>
+
+      <details>
+        <summary>What makes a test case "good"? What are the properties of a well-written test?</summary>
+        <div class="answer">Atomic (tests one thing), independent (does not rely on other tests or execution order), repeatable (same result every run regardless of environment), clear (the failure message says exactly what went wrong), and fast. A good test name describes the scenario and expected outcome without you having to read the body.</div>
+      </details>
+
+      <details>
+        <summary>What is boundary value analysis? Give an example.</summary>
+        <div class="answer">Testing at the edges of valid input ranges, where bugs cluster. For a field accepting 1–100: test 0 (below min), 1 (min), 100 (max), 101 (above max), and a mid-range value like 50. For the Calculator, testing numbers near integer overflow is a boundary test.</div>
+      </details>
+
+      <details>
+        <summary>What is equivalence partitioning? Give an example.</summary>
+        <div class="answer">Dividing inputs into groups that should all behave the same way, and testing one representative value from each group. For a digit-entry field: negative numbers, zero, positive single-digit, positive multi-digit, and non-numeric input are five partitions. You test one value per partition rather than every possible value.</div>
+      </details>
+
+      <details>
+        <summary>What is exploratory testing and when is it valuable?</summary>
+        <div class="answer">Unscripted testing where the tester simultaneously designs and executes tests, learning about the system as they go. Valuable when requirements are unclear, for newly delivered features, for finding bugs that scripted tests miss, and at the start of a project before a formal test suite exists.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-teal">
+    <div class="section-header">
+      <div class="section-icon">&#128736;</div>
+      <h2 id="test-automation">Test Automation</h2>
+      <span class="count">7 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>What criteria do you use to decide what to automate vs. what to leave manual?</summary>
+        <div class="answer">Automate: tests run on every release, stable features with deterministic expected output, high-risk areas, regression suites. Leave manual: one-off exploratory tests, UI aesthetics and usability, features still in flux, and tests that are cheaper to run manually than to maintain as automation.</div>
+      </details>
+
+      <details>
+        <summary>How do you maintain a large test suite as the application changes?</summary>
+        <div class="answer">Use stable selectors (AutomationId, not display text). Centralise selectors in Page Objects so a single change propagates everywhere. Run the suite on every PR so failures are caught immediately rather than accumulating. Tag tests by feature area so you can quickly identify what breaks when a specific feature changes.</div>
+      </details>
+
+      <details>
+        <summary>What is the difference between implicit and explicit waits?</summary>
+        <div class="answer">Implicit waits set a global timeout applied to every element lookup automatically. Explicit waits are per-interaction, waiting for a specific condition on a specific element. Explicit waits (like <code>Retry.WhileNull</code> in this project) are preferred because they are more precise, fail with better messages, and do not hide timing bugs behind a blanket timeout.</div>
+      </details>
+
+      <details>
+        <summary>What is a test harness?</summary>
+        <div class="answer">The infrastructure that supports running tests: setup/teardown lifecycle, test runner, configuration, mocks and stubs, and reporting. In this project, <code>CalculatorFixture</code> is the harness — it manages app launch, the UIA automation handle, and cleanup so that test classes only need to describe behaviour.</div>
+      </details>
+
+      <details>
+        <summary>How do you handle test data — do you create it, seed it, or use existing data?</summary>
+        <div class="answer">For a stateless app like Calculator no data setup is needed. For database-backed apps: create data in <code>SetUp</code> and delete in <code>TearDown</code> (most reliable), or seed a known dataset once per test run. Avoid depending on production data or data left by previous test runs.</div>
+      </details>
+
+      <details>
+        <summary>What is data-driven testing? How would you apply it to your Calculator tests?</summary>
+        <div class="answer">Running the same test logic with multiple input sets. In NUnit this is done with <code>[TestCase]</code> attributes. For example: <code>[TestCase("2", "3", "5")] [TestCase("10", "90", "100")]</code> on a single <code>Add_ReturnsCorrectSum</code> test method, replacing four similar tests with one parameterised one.</div>
+      </details>
+
+      <details>
+        <summary>What are the pros and cons of record-and-playback automation vs. scripted automation?</summary>
+        <div class="answer"><strong>Record-and-playback:</strong> fast to create, no coding needed, but brittle (breaks on minor UI changes), hard to maintain, no conditional logic or reuse. <strong>Scripted:</strong> more upfront effort, requires programming skill, but maintainable, flexible, version-controlled, and integrates cleanly into CI. For any serious suite, scripted wins.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-purple">
+    <div class="section-header">
+      <div class="section-icon">&#128187;</div>
+      <h2 id="sdet-technical">SDET / Technical</h2>
+      <span class="count">8 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>What design patterns have you used in test automation?</summary>
+        <div class="answer">Page Object (UI encapsulation), Base Fixture / Template Method (shared setup/teardown lifecycle), and implicitly the Factory pattern (<code>Application.LaunchStoreApp</code>). The retry/polling logic in <code>FindElement</code> is also a form of the Polling pattern for asynchronous state changes.</div>
+      </details>
+
+      <details>
+        <summary>What is the difference between white-box, grey-box, and black-box testing?</summary>
+        <div class="answer"><strong>Black-box:</strong> test only through the external interface with no knowledge of internals — this Calculator suite. <strong>White-box:</strong> full knowledge of source code, covering specific branches and paths — unit tests. <strong>Grey-box:</strong> partial knowledge, such as knowing the API contract or database schema but not the full source.</div>
+      </details>
+
+      <details>
+        <summary>How do you test something that has no UI?</summary>
+        <div class="answer">Call it through its public API directly in unit or integration tests. For a REST API, send HTTP requests and assert on responses (status code, body shape, headers). For a library, call its methods and assert on return values and side effects. Mock external dependencies to isolate the unit under test.</div>
+      </details>
+
+      <details>
+        <summary>What is mocking? When should you mock and when should you not?</summary>
+        <div class="answer">Mocking replaces a real dependency with a controlled substitute. Mock when the real dependency is slow (database, network), non-deterministic (time, random), or expensive to set up. Do not mock when the interaction between components is what you are testing — integration tests should use real dependencies.</div>
+      </details>
+
+      <details>
+        <summary>What is the difference between a stub, a mock, and a fake?</summary>
+        <div class="answer"><strong>Stub:</strong> returns hard-coded responses, no behaviour verification. <strong>Mock:</strong> records calls and lets you assert they were made correctly (e.g., "was this method called once?"). <strong>Fake:</strong> a working but simplified real implementation (e.g., an in-memory database). Stubs and mocks are test doubles used in isolation; fakes are lightweight real implementations.</div>
+      </details>
+
+      <details>
+        <summary>How do you test error paths and edge cases, not just the happy path?</summary>
+        <div class="answer">Explicitly enumerate failure modes: invalid input, boundary values, empty input, network/IO failures, concurrency. Write a dedicated test for each. In this suite, the divide-by-zero test is an error-path test, and the OR assertion on the error message is itself an edge case consideration for version differences.</div>
+      </details>
+
+      <details>
+        <summary>How would you approach testing a REST API?</summary>
+        <div class="answer">Contract testing first (does the response shape match the spec?), then functional tests per endpoint: happy path, invalid auth, bad input, not found. Use a code-based framework (<code>HttpClient</code> + NUnit, RestSharp) for regression. Assert status codes, response body schema, and relevant headers.</div>
+      </details>
+
+      <details>
+        <summary>How do you measure test coverage and what are its limits?</summary>
+        <div class="answer">Code coverage (line/branch) measures which source lines are executed. Run with <code>dotnet test --collect:"XPlat Code Coverage"</code>. The key limit: 100% coverage does not mean no bugs — it only means every line was executed, not that every behaviour was asserted correctly. Coverage is a floor, not a quality guarantee.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-orange">
+    <div class="section-header">
+      <div class="section-icon">&#9881;</div>
+      <h2 id="cicd-process">CI/CD &amp; Process</h2>
+      <span class="count">5 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>How have you integrated automated tests into a CI/CD pipeline?</summary>
+        <div class="answer">Add <code>dotnet test</code> as a pipeline step after the build step. Gate the deployment on a green test result. Store test report files as pipeline artefacts for review. For this suite specifically, the pipeline agent must be a Windows machine with an interactive desktop session and Calculator installed.</div>
+      </details>
+
+      <details>
+        <summary>What do you do when tests are blocking a release but you suspect they are flaky?</summary>
+        <div class="answer">Check failure history — if the test failed without any code change and passes on a re-run, it is likely flaky. Quarantine (skip/tag) the test, raise a bug to investigate and fix it, and allow the release to proceed. Never delete a flaky test without first understanding why it is flaky.</div>
+      </details>
+
+      <details>
+        <summary>How do you prioritise which failing tests to fix first?</summary>
+        <div class="answer">By risk: failures covering critical user journeys first, then high-traffic features, then edge cases. Also by blast radius: a failure that blocks the entire test run blocks all feedback, so fix that first regardless of which feature it covers.</div>
+      </details>
+
+      <details>
+        <summary>What is shift-left testing?</summary>
+        <div class="answer">Moving testing earlier in the development cycle — finding bugs at design or code-review stage rather than after deployment. Concretely: writing tests alongside or before code (TDD), reviewing acceptance criteria before development starts, and involving QA in requirement discussions rather than only at the end.</div>
+      </details>
+
+      <details>
+        <summary>How would you run these tests in CI given the "Windows desktop session required" constraint?</summary>
+        <div class="answer">Use a Windows CI agent with an interactive desktop session. GitHub Actions <code>windows-latest</code> hosted runners and Azure Pipelines hosted Windows agents both provide a virtual desktop. For a self-hosted agent, ensure it runs as an interactive process rather than a Windows service (services have no desktop).</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-green">
+    <div class="section-header">
+      <div class="section-icon">&#128030;</div>
+      <h2 id="bug-reporting-quality">Bug Reporting &amp; Quality</h2>
+      <span class="count">6 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>Walk me through what you include in a good bug report.</summary>
+        <div class="answer">Title (what broke, one concise line), environment (OS version, app version, build number), numbered steps to reproduce (minimal, exact), expected vs. actual result, severity and priority, and attachments (screenshot, log, video). The goal: a developer can reproduce it without asking any follow-up questions.</div>
+      </details>
+
+      <details>
+        <summary>How do you reproduce an intermittent bug?</summary>
+        <div class="answer">Increase run count (loop the test 50–100 times). Add timestamps to logging to look for timing patterns. Check for environment factors such as machine load, network latency, or random data. Isolate by removing variables one at a time. Once you can reproduce it reliably, write a regression test before the fix is made.</div>
+      </details>
+
+      <details>
+        <summary>What is a regression? How do you prevent regressions from reaching production?</summary>
+        <div class="answer">A regression is when a previously working feature breaks due to a new change. Prevent them with an automated regression suite run on every PR, code reviews that consider side effects on existing features, and feature flags that let you quickly deactivate new code if it causes regressions in production.</div>
+      </details>
+
+      <details>
+        <summary>How do you communicate test results to non-technical stakeholders?</summary>
+        <div class="answer">Translate numbers into risk: "3 of 8 tests failed, all in the division area — division is unreliable in this build." Avoid technical jargon. Use a dashboard or summary with pass/fail counts, a trend, and a plain-English statement of what is and is not safe to release.</div>
+      </details>
+
+      <details>
+        <summary>How do you collaborate with developers to prevent bugs rather than just find them?</summary>
+        <div class="answer">Join sprint planning to flag testability issues early. Review acceptance criteria and add test cases before development starts. Pair with developers on complex features. Share automated test results in standup. Write tests in the same PR as the feature so the developer sees failing tests before merging.</div>
+      </details>
+
+      <details>
+        <summary>What does QA sign-off mean to you? What criteria must be met, and what happens if a known bug is still open?</summary>
+        <div class="answer">Sign-off means QA confirms the build meets agreed exit criteria: all critical/high-severity test cases pass, no open P1 bugs, acceptance criteria covered. If a known bug is still open, it requires documented risk acceptance from the product owner — QA signs off on the known state, not a guarantee of zero defects. QA surfaces risk; the business decides whether to ship.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-gray">
+    <div class="section-header">
+      <div class="section-icon">&#128104;&#8205;&#128187;</div>
+      <h2 id="coding-problem-solving">Coding &amp; Problem Solving</h2>
+      <span class="count">5 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>Write a function to check if a string is a palindrome.</summary>
+        <div class="answer">Reverse the string and compare to the original. In C#: <code>return s == new string(s.Reverse().ToArray());</code>. Edge cases to mention: normalise to lowercase for case-insensitive check, strip spaces/punctuation if testing natural language, and guard against null/empty input (empty string is trivially a palindrome).</div>
+      </details>
+
+      <details>
+        <summary>Given a list of test results, find which tests have been failing consistently.</summary>
+        <div class="answer">Group results by test name, then filter to groups where all (or a threshold percentage of) recent runs have status Fail. In LINQ: <code>results.GroupBy(r =&gt; r.TestName).Where(g =&gt; g.All(r =&gt; r.Status == "Fail")).Select(g =&gt; g.Key)</code>. Extend with a threshold (e.g., fails in &gt;80% of runs) for "mostly failing" detection.</div>
+      </details>
+
+      <details>
+        <summary>How would you design a test suite for a login page from scratch?</summary>
+        <div class="answer">Happy path (valid credentials → logged in), wrong password, wrong username, empty fields, SQL injection attempt, account locked after N failures, remember-me behaviour, forgot-password link, session token set correctly, redirect after login to the original URL. Order by risk; automate the high-frequency paths first.</div>
+      </details>
+
+      <details>
+        <summary>Review this code — what bugs or testability issues do you see? <em>(live code review)</em></summary>
+        <div class="answer">Look for: hardcoded <code>Thread.Sleep</code> instead of explicit waits, missing error handling on UI calls, magic strings instead of named constants, test methods that assert multiple unrelated things, missing cleanup in <code>TearDown</code>, selectors based on display text rather than <code>AutomationId</code>, and tests that depend on a specific execution order.</div>
+      </details>
+
+      <details>
+        <summary>How would you test a search feature end-to-end?</summary>
+        <div class="answer">Exact match, partial match, case-insensitive match, no results found, special characters in query, very long query, empty query, results pagination, result relevance ordering, and performance (response time for large result sets). Also test that filters and sort options work correctly with search.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-gray">
+    <div class="section-header">
+      <div class="section-icon">&#128736;</div>
+      <h2 id="csharp-fundamentals">C# Fundamentals</h2>
+      <span class="count">10 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>What is the difference between a value type and a reference type?</summary>
+        <div class="answer">Value types (<code>int</code>, <code>bool</code>, <code>struct</code>, <code>enum</code>) hold their data directly; copying one gives an independent clone. Reference types (<code>class</code>, <code>string</code>, arrays) store a reference to a heap-allocated object; two variables can point at the same object. The practical implication for tests: passing a test-data object into a helper and mutating it inside can silently corrupt what the test sees, because both sides hold the same reference.</div>
+      </details>
+
+      <details>
+        <summary>When would you use an <code>abstract</code> class instead of an <code>interface</code>?</summary>
+        <div class="answer">Use an abstract class when related types share state (fields) or a partial implementation — for example, <code>CalculatorFixture</code> holds the <code>App</code> and <code>Calc</code> fields and implements the NUnit lifecycle, which subclasses inherit directly. Use an interface when you only need a contract that unrelated types can satisfy, or when a type needs to conform to multiple contracts (C# allows one base class but many interfaces). C# 8+ default interface implementations blur this slightly, but the rule of thumb still holds.</div>
+      </details>
+
+      <details>
+        <summary>What does the <code>sealed</code> keyword do, and when is it useful?</summary>
+        <div class="answer">On a class it prevents inheritance; on an override it prevents further overriding of that specific method. Sealing a class allows the JIT to devirtualise calls, giving a small performance benefit. More practically, it signals intent: "this class is not designed to be subclassed." Utility or helper classes that have no extension points are good candidates. Conversely, test fixture base classes like <code>CalculatorFixture</code> should not be sealed because subclassing is their entire purpose.</div>
+      </details>
+
+      <details>
+        <summary>What is the difference between <code>const</code> and <code>readonly</code>?</summary>
+        <div class="answer"><code>const</code> is a compile-time constant — the value is baked directly into every call site at compile time, so changing it requires recompiling every assembly that references it. It must be a literal and is implicitly <code>static</code>. <code>readonly</code> is evaluated at runtime and can be set in a constructor (or field initialiser), making it suitable for values derived from arguments or configuration. For anything beyond a simple literal, prefer <code>readonly</code> to avoid subtle versioning bugs.</div>
+      </details>
+
+      <details>
+        <summary>What is the difference between <code>ref</code> and <code>out</code> parameters?</summary>
+        <div class="answer">Both pass an argument by reference so the callee can write back to the caller's variable. The difference is obligation and initialisation: <code>ref</code> requires the variable to be initialised before the call and allows the callee to read it. <code>out</code> does not require prior initialisation but mandates that the callee assigns it on every code path before returning. <code>out</code> is the conventional choice for returning a secondary result without an exception — as seen in <code>int.TryParse</code>.</div>
+      </details>
+
+      <details>
+        <summary>What is deferred execution in LINQ, and why does it matter?</summary>
+        <div class="answer">LINQ operators like <code>Where</code> and <code>Select</code> return an <code>IEnumerable</code> that describes a query but does not execute it. Execution is triggered only when you iterate — via <code>foreach</code>, <code>ToList()</code>, <code>Count()</code>, etc. This means if the source collection changes between query definition and iteration, the query sees the updated data. In tests, calling <code>.ToList()</code> immediately materialises results and prevents confusion; not doing so can cause a query to re-execute multiple times, once per enumeration.</div>
+      </details>
+
+      <details>
+        <summary>What is <code>IDisposable</code> and how does the <code>using</code> statement relate to it?</summary>
+        <div class="answer"><code>IDisposable</code> is the standard pattern for deterministic cleanup of unmanaged resources (file handles, database connections, COM objects). The <code>using</code> statement is syntactic sugar for a try/finally block that calls <code>Dispose()</code> on exit, even if an exception is thrown. In C# 8+, <code>using var x = new Foo();</code> disposes at the end of the enclosing scope. For test automation, any resource that wraps a native handle — an <code>Application</code>, a <code>UIA3Automation</code> instance — should be disposed in <code>TearDown</code> via <code>using</code> or an explicit try/finally.</div>
+      </details>
+
+      <details>
+        <summary>What does <code>async</code>/<code>await</code> actually do? What is the thread doing while <code>await</code> suspends?</summary>
+        <div class="answer">When a method hits an <code>await</code> on an incomplete task, it returns control to its caller immediately — no thread is blocked. The current thread is released back to the thread pool (or the UI message loop) and is free to do other work. When the awaited operation completes, the continuation is scheduled to resume — on the original synchronisation context for UI apps, or on any thread-pool thread otherwise. The key point: <code>async</code>/<code>await</code> does not spawn new threads; it is cooperative scheduling that avoids blocking.</div>
+      </details>
+
+      <details>
+        <summary>What are generics and why are they preferable to using <code>object</code>?</summary>
+        <div class="answer">Generics parameterise a type or method over a type argument — e.g., <code>List&lt;T&gt;</code>, <code>Retry.WhileNull&lt;T&gt;</code>. Advantages over <code>object</code>: (1) compile-time type safety — the compiler rejects a wrong type at the call site rather than throwing at runtime; (2) no boxing/unboxing overhead for value types; (3) the intent is self-documenting. For test utilities, generics are the right tool: a <code>FindElement&lt;T&gt;</code> helper that returns a strongly-typed element is safer and easier to use than one returning a bare <code>object</code>.</div>
+      </details>
+
+      <details>
+        <summary>What is the difference between <code>==</code> and <code>.Equals()</code> for strings? What about for objects?</summary>
+        <div class="answer">For <code>string</code>, both compare by content (value equality) because <code>string</code> overloads the <code>==</code> operator. For arbitrary reference types, <code>==</code> tests reference equality by default (same object in memory) unless overloaded, while <code>.Equals()</code> can be overridden to provide value semantics. The tricky edge case: calling <code>.Equals()</code> on a <code>null</code> reference throws <code>NullReferenceException</code>; use the static <code>string.Equals(a, b, StringComparison.Ordinal)</code> or <code>object.Equals(a, b)</code> for null-safe comparison. In NUnit assertions, <code>Assert.That(a, Is.EqualTo(b))</code> always uses <code>.Equals()</code> semantics.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-pink">
+    <div class="section-header">
+      <div class="section-icon">&#128172;</div>
+      <h2 id="behavioural-general">Behavioural</h2>
+      <span class="count">5 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>Tell me about a time you found a critical bug late in the release cycle. What did you do?</summary>
+        <div class="answer">Use STAR: describe the bug and its severity, how you confirmed it was real (reproduction steps, evidence), how you communicated it (escalated immediately with a clear bug report), what the team decided (delay, workaround, or documented risk acceptance), and what you learned (earlier testing of that area, broader coverage). Show calm, methodical communication under pressure.</div>
+      </details>
+
+      <details>
+        <summary>Describe a situation where you disagreed with a developer about whether something was a bug.</summary>
+        <div class="answer">Key points: you relied on the acceptance criteria or spec to resolve it objectively rather than arguing opinion vs. opinion. You listened to their technical reasoning — sometimes "as designed" is correct. When genuinely ambiguous you escalated to the product owner. Show that it is not personal; the specification is the arbiter, not either individual.</div>
+      </details>
+
+      <details>
+        <summary>Tell me about the most complex test automation challenge you faced and how you solved it.</summary>
+        <div class="answer">Focus on the technical problem (e.g., flaky timing, a dynamic UI with no stable IDs, no automation hooks), your systematic diagnosis process, the solution you designed, and the measurable outcome (reduced flakiness rate, faster suite, better coverage). Show structured problem-solving, not just the answer.</div>
+      </details>
+
+      <details>
+        <summary>How do you handle pressure when a release is delayed because of your test failures?</summary>
+        <div class="answer">Stay factual: the test failures represent real risk discovered before production, which is exactly the point. Quickly triage to separate genuine defects from test infrastructure issues. If the failures are real bugs, the decision to ship is the business's call — QA's role is to surface risk clearly and let stakeholders make an informed decision, not to block unilaterally.</div>
+      </details>
+
+      <details>
+        <summary>Tell me about a time your tests missed a bug that reached production. What did you learn?</summary>
+        <div class="answer">Be honest and specific. Explain why the gap existed (no test for that edge case, the scenario was out of scope, the feature changed after test design). Describe the production impact. Then focus on what you changed: added the missing test, updated the strategy to cover that category, improved the review process for new features. Show accountability and growth.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-red">
+    <div class="section-header">
+      <div class="section-icon">&#127919;</div>
+      <h2 id="likely-followups">Likely Follow-ups on Your Submission</h2>
+      <span class="count">5 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>You mentioned ~2 s per test overhead — at what scale does that become a problem?</summary>
+        <div class="answer">At 50 tests the overhead is ~100 s — still acceptable. At 200+ tests (~7 minutes overhead alone) it becomes a bottleneck in a PR pipeline. The typical threshold is a total suite runtime above 5 minutes, at which point switching to <code>[OneTimeSetUp]</code> per class with a <code>ClickClear</code> reset between tests is the right trade-off.</div>
+      </details>
+
+      <details>
+        <summary>How would you parallelise these tests?</summary>
+        <div class="answer">Add <code>[assembly: Parallelizable(ParallelScope.All)]</code>. Each test already launches its own Calculator instance, so they are naturally independent. The infrastructure constraint is that each parallel worker needs its own desktop session — achievable with multiple CI agents or Windows virtual desktops.</div>
+      </details>
+
+      <details>
+        <summary>What would you add next to this suite if given another day?</summary>
+        <div class="answer"><code>SubtractionTests</code> and <code>MultiplicationTests</code> for full four-operation coverage, negative number input via <code>negateButton</code>, <code>[TestCase]</code> parameterisation to consolidate similar tests, keyboard input as an alternative to button clicks, and a screenshot-on-failure hook in <code>TearDown</code> to make CI failures immediately diagnosable.</div>
+      </details>
+
+      <details>
+        <summary>How would you test the Calculator on a machine where it is not installed?</summary>
+        <div class="answer">Windows Calculator comes pre-installed on all modern Windows versions and is available in the Microsoft Store. For CI, all Microsoft-hosted Windows runners include it. If it were genuinely absent, <code>Application.LaunchStoreApp</code> would throw, and the test should fail fast with a meaningful error message rather than a cryptic timeout — that error message is itself worth improving.</div>
+      </details>
+
+      <details>
+        <summary>At what scale does per-test process launch become unacceptable and what would you do instead?</summary>
+        <div class="answer">Roughly 100–200 tests, where overhead exceeds 3–5 minutes. Switch to <code>[OneTimeSetUp]</code>/<code>[OneTimeTearDown]</code> per class — launch once, and call <code>Calc.ClickClear()</code> at the start of each test to reset state. A further optimisation is a single global app instance shared across all classes, but that requires very careful state management and increases the risk of inter-test contamination.</div>
+      </details>
+
+    </div>
+    <div class="tip-box">
+      <strong>Tip:</strong> For every answer, connect it to a real decision in your submitted solution. Interviewers who have read your code will reward you for linking theory to practice. The sharpest questions will focus on <strong>why you chose specific reliability techniques</strong> (the retry/wait chain) and the <strong>trade-offs of per-test isolation</strong>.
+    </div>
+  </section>
+
+
+<!-- ══════════════════════════════════════════
+     PART 3 — DENTAL AI SOFTWARE INTERVIEW
+     ══════════════════════════════════════════ -->
+
+  <section class="theme-gray">
+    <div class="section-header">
+      <div class="section-icon">&#129463;</div>
+      <h2 id="dental-domain-product">Dental AI Role — Domain &amp; Product</h2>
+      <span class="count">5 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>What do you know about clinical documentation in dentistry? What does a typical dental note contain?</summary>
+        <div class="answer">A dental note typically contains the patient's chief complaint, clinical findings (charting, periodontal readings, radiograph findings), the diagnosis, the treatment carried out (materials, surfaces, tooth numbers), and the next steps or recall plan. The format is often a SOAP note: Subjective (what the patient reports), Objective (what the clinician observes), Assessment (diagnosis), Plan (treatment and follow-up). Getting any of these sections wrong or mixed up is a clinical risk, not just a text error.</div>
+      </details>
+
+      <details>
+        <summary>Who are the end users — dentists, dental nurses, practice managers? How does that affect your test approach?</summary>
+        <div class="answer">Each user has different needs and tolerances. Dentists care most about clinical accuracy and speed — a wrong tooth number or dosage is a patient safety issue. Dental nurses may review and correct notes. Practice managers care about compliance, auditability, and data export. Your test approach must cover all three perspectives: clinical correctness for dentists, edit-and-review workflows for nurses, and audit trails and export formats for managers.</div>
+      </details>
+
+      <details>
+        <summary>What risks exist if the transcription is wrong in a clinical context? How does that change your quality bar?</summary>
+        <div class="answer">Errors can lead to incorrect treatment records, wrong medication dosages documented, wrong tooth treated on a return visit, and compliance failures during an audit. This raises the quality bar significantly — unlike a consumer app where a wrong word is a minor annoyance, here it can cause patient harm or legal liability. It means zero-tolerance for certain error classes (drug names, dosages, tooth numbers) and a clear escalation path for errors found in production.</div>
+      </details>
+
+      <details>
+        <summary>Have you worked in a regulated or healthcare-adjacent software environment before?</summary>
+        <div class="answer">Frame your answer around the rigour you applied: traceability of requirements to test cases, documented evidence of test execution, formal sign-off before release, and awareness of what changes require re-validation. If you have not worked in healthcare specifically, draw parallels to other regulated domains (finance, aviation) and show you understand why the bar is higher.</div>
+      </details>
+
+      <details>
+        <summary>How does a SOAP note differ from a treatment note?</summary>
+        <div class="answer">A SOAP note is a structured clinical format: Subjective (patient's own words about symptoms), Objective (clinician's measurable findings), Assessment (diagnosis), Plan (proposed treatment). A treatment note is typically a record of what was actually done in a session — materials used, tooth surfaces treated, anaesthetic given. Both are important in dentistry but serve different purposes: SOAP notes support diagnosis; treatment notes support billing, recall, and continuity of care.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-purple">
+    <div class="section-header">
+      <div class="section-icon">&#129504;</div>
+      <h2 id="dental-ai-transcription">Dental AI Role — AI &amp; Transcription Testing</h2>
+      <span class="count">9 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>How do you test an AI system where the output is non-deterministic?</summary>
+        <div class="answer">Use golden dataset testing: a curated set of audio recordings with known correct transcriptions. Run each recording through the system and compare output against the ground truth using metrics (WER, clinical entity accuracy). Set acceptable thresholds rather than exact equality. Also use property-based assertions — things that must always be true regardless of phrasing, e.g., "if the dentist says tooth 14, the number 14 must appear in the output." Run the same input multiple times to measure consistency.</div>
+      </details>
+
+      <details>
+        <summary>How would you measure the accuracy of a speech-to-text transcription? What is WER?</summary>
+        <div class="answer">Word Error Rate (WER) = (Substitutions + Deletions + Insertions) / Total words in reference transcript. A WER of 0 is perfect; lower is better. For clinical use, raw WER is not enough — a wrong drug name or tooth number counts more than a wrong filler word. You would supplement WER with clinical entity accuracy: did the correct tooth numbers, procedure codes, and drug names appear correctly in the output?</div>
+      </details>
+
+      <details>
+        <summary>The AI produces a clinical document from free speech — how do you verify the output is clinically correct, not just grammatically correct?</summary>
+        <div class="answer">Grammatical correctness is necessary but not sufficient. Clinical correctness requires domain expertise: involve a dentist or dental nurse as a subject-matter expert in test design and output review. Build a checklist of must-capture entities (tooth numbers, surfaces, materials, anaesthetic type and dose) and verify each one independently. A sentence can be grammatically perfect and still record the wrong tooth.</div>
+      </details>
+
+      <details>
+        <summary>How do you build a test dataset for a speech recognition system? What makes a good audio test corpus?</summary>
+        <div class="answer">A good corpus covers: multiple accents and speech rates, varied background noise levels (quiet room, dental suction, patient talking), a range of clinical scenarios (routine check, extraction, filling, periodontal treatment), different microphone types (headset, USB mic, laptop), short and long recordings, and edge cases (unusual drug names, rare procedures, heavy dental jargon). Each recording needs a verified ground-truth transcription agreed by a clinician, not just auto-generated.</div>
+      </details>
+
+      <details>
+        <summary>How do you test for hallucination — where the AI adds content that was never spoken?</summary>
+        <div class="answer">Compare the output document word-by-word against the transcript of what was actually said. Flag any clinical entity (tooth number, drug, procedure) in the output that has no corresponding spoken source. Build automated checks for known hallucination patterns (e.g., a tooth number appearing with no mention of that number in the audio). Also review output length vs. speech length — significantly longer output than the source is a hallucination risk signal.</div>
+      </details>
+
+      <details>
+        <summary>What is the difference between testing a rules-based system and testing an AI/ML model?</summary>
+        <div class="answer">A rules-based system has deterministic, enumerable behaviour — you can write a test for every rule and expect exact output. An AI model is probabilistic — the same input can produce slightly different outputs, and edge cases are discovered empirically rather than by reading a spec. Testing AI requires statistical thresholds, large test datasets, and ongoing monitoring in production. You are testing distributions and trends, not individual exact values.</div>
+      </details>
+
+      <details>
+        <summary>How would you regression-test an AI model after it has been retrained or fine-tuned?</summary>
+        <div class="answer">Run the full golden dataset through both the old and new model and compare metrics (WER, entity accuracy, hallucination rate). Any metric that gets worse is a regression even if the overall score improves. Pay special attention to scenarios that previously failed and now pass (intended improvements) vs. scenarios that previously passed and now fail (unintended regressions). Gate the release on no net regression in critical clinical entity accuracy.</div>
+      </details>
+
+      <details>
+        <summary>How do you handle acceptable variation in AI output — two slightly different but both-correct transcriptions?</summary>
+        <div class="answer">Define correctness at the entity level rather than the word level. Instead of asserting exact string match, assert that the required clinical entities (tooth number, surface, procedure, material) are present and correct. Use flexible assertion strategies: does the output contain the correct tooth number anywhere in the relevant section? Is the procedure described accurately regardless of exact phrasing? Reserve exact-match assertions for fields where precision is absolute (e.g., drug dosages).</div>
+      </details>
+
+      <details>
+        <summary>How would you involve dentists or dental nurses in your testing process?</summary>
+        <div class="answer">Engage them at three stages: test design (help define what a correct output looks like for each scenario), test execution (review AI-generated notes for clinical accuracy — this cannot be fully automated), and production feedback (structured way to flag errors they spot in real use). Build a feedback loop so clinician-reported errors become new test cases. They are domain experts you cannot replace with automation alone.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-teal">
+    <div class="section-header">
+      <div class="section-icon">&#127908;</div>
+      <h2 id="dental-audio-input">Dental AI Role — Audio &amp; Input Quality</h2>
+      <span class="count">5 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>How would you test the system with different accents, speech rates, and dental terminology?</summary>
+        <div class="answer">Build a corpus that deliberately spans a range of accents (British, American, Indian, Australian, non-native English speakers), speech rates (fast dictation, slow deliberate speech), and terminology density (basic notes vs. heavy jargon). Track WER and entity accuracy separately per accent group. If accuracy drops significantly for certain accents, that is a fairness and usability issue as well as a quality one.</div>
+      </details>
+
+      <details>
+        <summary>What happens when a dentist speaks with background noise — suction, drills, patient talking?</summary>
+        <div class="answer">Test with recordings that include realistic dental surgery noise at varying levels. Define a noise tolerance threshold — what SNR (signal-to-noise ratio) should the system still work at? Test the failure mode: does the system produce garbage output, refuse to transcribe, or flag low confidence? The failure mode matters as much as the happy path. A graceful "unclear audio" warning is far better than a confident wrong transcription.</div>
+      </details>
+
+      <details>
+        <summary>How do you test microphone compatibility across different hardware setups?</summary>
+        <div class="answer">Identify the range of hardware the product will be used with (the device support matrix). Test each supported microphone type at the documented position and distance. Automate playback of test recordings through virtual audio devices in CI where possible. For hardware-specific testing, maintain a small set of physical devices for manual validation before major releases.</div>
+      </details>
+
+      <details>
+        <summary>How would you handle testing for words that sound similar but mean very different things clinically?</summary>
+        <div class="answer">Build a specific test set of minimal pairs — words that sound similar but have different clinical meanings (e.g., "caries" / "carries", "buccal" / "buckle", "apical" / "atypical", "molar" / "olar"). For each pair, create audio samples and verify the system picks the correct word from clinical context. These are high-risk confusions — a wrong word here could mean the wrong tooth or wrong diagnosis is documented.</div>
+      </details>
+
+      <details>
+        <summary>How do you test for long recordings — a full appointment might be 30–45 minutes?</summary>
+        <div class="answer">Test the full duration explicitly — do not only test short clips. Check that accuracy does not degrade over time (some models lose context in long audio). Verify memory and resource usage do not grow unbounded. Test the system's behaviour at the expected maximum recording length, and one step beyond (what happens if a dentist forgets to stop recording?). Also test that the final document structure is still correct when generated from a long, wide-ranging dictation.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-red">
+    <div class="section-header">
+      <div class="section-icon">&#128274;</div>
+      <h2 id="dental-compliance-privacy">Dental AI Role — Compliance &amp; Data Privacy</h2>
+      <span class="count">6 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>Are you familiar with HIPAA? What obligations does it place on software that processes patient speech recordings?</summary>
+        <div class="answer">HIPAA (Health Insurance Portability and Accountability Act) governs the handling of Protected Health Information (PHI) in the US. Audio recordings of patient consultations are PHI. Obligations include: encrypting data at rest and in transit, limiting access to authorised users, maintaining audit logs of who accessed what data and when, breach notification requirements, and having a Business Associate Agreement (BAA) with any third-party vendor who processes PHI (e.g., a cloud AI provider).</div>
+      </details>
+
+      <details>
+        <summary>Are you familiar with GDPR or UK GDPR? How does it apply here?</summary>
+        <div class="answer">GDPR (and UK GDPR post-Brexit) treats health data as a special category requiring explicit consent and stricter protections. Audio recordings of patients discussing their health are special category data. The software must have a lawful basis for processing, a documented retention policy, the ability to fulfil subject access requests (patients can request their data), and the right to erasure. Test that all of these mechanisms actually work.</div>
+      </details>
+
+      <details>
+        <summary>How do you ensure test data does not contain real patient information?</summary>
+        <div class="answer">Use only synthetic or anonymised audio for testing — either recorded by internal volunteers acting as "patients" with fictional details, or genuinely anonymised recordings with IRB/ethics sign-off. Never use real patient recordings in a test or development environment. Define a data classification policy and enforce it in your test data management process. This is not optional — using real PHI in test environments is a HIPAA/GDPR violation.</div>
+      </details>
+
+      <details>
+        <summary>What is a Business Associate Agreement (BAA) and why does it matter for this product?</summary>
+        <div class="answer">A BAA is a contract required by HIPAA between a covered entity (the dental practice) and a business associate (the software company) that handles PHI on their behalf. It defines responsibilities for protecting PHI, breach notification, and permitted uses. If the software uses a third-party AI provider (e.g., Azure Speech, OpenAI), that provider must also sign a BAA. Without a BAA, the dental practice cannot legally use the software to process patient audio.</div>
+      </details>
+
+      <details>
+        <summary>How do you test that audio recordings are encrypted at rest and in transit?</summary>
+        <div class="answer">In transit: use a network proxy (e.g., Burp Suite, Wireshark) to verify all audio upload traffic uses TLS and that no audio bytes are sent over plain HTTP. At rest: verify with the infrastructure team that storage buckets/databases are encrypted (e.g., AES-256), and test that direct access to the storage layer without the application's decryption key yields unreadable data. Also verify that encryption keys are managed securely and rotated on schedule.</div>
+      </details>
+
+      <details>
+        <summary>What is a data retention policy and how would you verify the software complies with it?</summary>
+        <div class="answer">A retention policy defines how long data is kept before it must be deleted. For patient audio, this is governed by clinical record-keeping regulations (typically 7–10 years in the UK/US). Test that: data is not deleted before the retention period expires, data is automatically deleted or flagged for deletion after the period, deletion is verifiable (the record and audio are actually gone, not just hidden), and audit logs of deletions are maintained.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-orange">
+    <div class="section-header">
+      <div class="section-icon">&#9889;</div>
+      <h2 id="dental-reliability-performance">Dental AI Role — Reliability &amp; Performance</h2>
+      <span class="count">5 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>A dentist dictates notes immediately after seeing a patient — how do you test transcription latency?</summary>
+        <div class="answer">Define the SLA first (e.g., document ready within 60 seconds of recording ending). Measure end-to-end latency: from the moment recording stops to the moment the completed document appears in the UI. Test at various recording lengths (2 min, 10 min, 30 min) since latency likely scales with audio length. Test under normal load and under peak load (many dentists submitting simultaneously). Track latency as a metric in CI so regressions are caught before release.</div>
+      </details>
+
+      <details>
+        <summary>How do you test the system under load — multiple dentists dictating simultaneously?</summary>
+        <div class="answer">Identify the expected concurrent user count (e.g., a large practice might have 6 dentists all submitting at end-of-session). Run load tests at 1x, 2x, and 3x expected peak. Measure: transcription latency under load (does it degrade gracefully or spike?), error rates, and whether any requests are dropped or queued indefinitely. Tools like k6 or JMeter can simulate concurrent uploads. Also test the AI provider's rate limits — if the system hits an API quota, does it handle it gracefully?</div>
+      </details>
+
+      <details>
+        <summary>What happens if the AI service is unavailable mid-dictation? How do you test graceful degradation?</summary>
+        <div class="answer">Test by simulating AI service outages: block network access to the AI endpoint, return HTTP 503 responses, or introduce timeout conditions. Verify the system: does not lose the audio recording, shows a clear error message to the dentist (not a blank screen or silent failure), queues the job for retry when the service recovers, and does not corrupt any partially generated documents. The dentist must always be able to retrieve their audio even if transcription fails.</div>
+      </details>
+
+      <details>
+        <summary>How do you test the system across slow or unreliable internet connections?</summary>
+        <div class="answer">Use network throttling tools (browser dev tools, Charles Proxy, or OS-level traffic shaping) to simulate slow upload speeds (rural broadband might be 1–2 Mbps). Test that: audio uploads resume after a dropped connection rather than starting over, the UI provides progress feedback during slow uploads, timeouts are handled with a retry rather than a silent failure. Dental practices in rural areas are a real use case and often have poor connectivity.</div>
+      </details>
+
+      <details>
+        <summary>How do you test that the system handles a dentist who forgets to stop recording?</summary>
+        <div class="answer">Test recordings significantly beyond the expected maximum (e.g., 2 hours). Verify the system enforces a maximum recording length with a clear warning to the user, does not crash or consume unbounded memory or storage, and handles the truncated audio gracefully — either processing what it has or prompting the user to re-record. The failure mode of an unterminated recording must be safe and recoverable.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-blue">
+    <div class="section-header">
+      <div class="section-icon">&#128203;</div>
+      <h2 id="dental-clinical-document">Dental AI Role — Clinical Document Quality</h2>
+      <span class="count">4 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>How do you verify the structure of the output document — correct sections, correct terminology, correct tense?</summary>
+        <div class="answer">Define a document schema: which sections must always be present (chief complaint, findings, treatment, plan), which are optional, and what format each section should be in. Write schema validation tests that parse the output document and assert structural requirements independently of content. For terminology, maintain a controlled vocabulary list and flag any unexpected synonyms or abbreviations. Tense should be consistent — treatment notes are typically past tense ("patient was administered..."); test for mixed tense as a quality signal.</div>
+      </details>
+
+      <details>
+        <summary>How do you test that the AI correctly distinguishes between what the dentist says to the patient vs. clinical observations for the record?</summary>
+        <div class="answer">This is a context-understanding test. Record scenarios that include both direct patient communication ("you might feel some pressure now") and clinical dictation ("applying composite to the mesial surface of 26"). Verify the output document contains only the clinical observations and not the patient-facing conversation. This requires the AI to understand context and intent, not just transcribe words — test it with a range of natural speech patterns where the boundary between conversation and dictation is ambiguous.</div>
+      </details>
+
+      <details>
+        <summary>Who in your team has the clinical domain knowledge to judge whether a transcription is medically correct?</summary>
+        <div class="answer">This is a process question as much as a technical one. A QA engineer can verify structure and entity presence, but clinical correctness requires a dentist or dental nurse. Expect to work with clinical advisors or beta-dentist users who review outputs for correctness. Part of your role is to design test cases and checklists that make it efficient for a clinician to review outputs — so you minimise the time they need to spend while maximising the clinical coverage.</div>
+      </details>
+
+      <details>
+        <summary>How do you version-control expected outputs when the AI model changes?</summary>
+        <div class="answer">Store golden expected outputs in version control alongside the test audio. When the model is updated, run a diff of actual vs. expected outputs and require a human review of every changed output before updating the baseline. Changes that improve clinical accuracy should be approved and committed; unintended changes are regressions. Treat the golden baseline as a contract — you need explicit sign-off (from QA and a clinical reviewer) to change it.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-green">
+    <div class="section-header">
+      <div class="section-icon">&#128200;</div>
+      <h2 id="dental-strategy-process">Dental AI Role — Strategy &amp; Process</h2>
+      <span class="count">6 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>How would you build a QA strategy for a product like this from scratch?</summary>
+        <div class="answer">Start with risk: the highest risk is a clinical error in a generated document. Layer the strategy around that: (1) golden dataset regression testing for the AI model, (2) clinical entity accuracy metrics tracked per release, (3) compliance testing (HIPAA/GDPR controls), (4) performance and reliability testing for latency and uptime SLAs, (5) exploratory testing by clinicians on real workflows, (6) production monitoring with a feedback loop for errors. Document the exit criteria for each release so "done" is unambiguous.</div>
+      </details>
+
+      <details>
+        <summary>How do you define "done" for a feature when the output is subjective?</summary>
+        <div class="answer">Define objective proxies for subjective quality. Instead of "the note sounds right," use: WER below X%, all required clinical entities present in Y% of test cases, zero hallucinated drug names or dosages in the golden dataset, clinical reviewer sign-off on 10 sample outputs. "Done" must be measurable. Subjectivity is a sign that your acceptance criteria need more precision, not that testing is impossible.</div>
+      </details>
+
+      <details>
+        <summary>How do you balance automation and human review for AI output testing?</summary>
+        <div class="answer">Automate what can be checked programmatically: document structure, entity presence, WER calculation, performance metrics, security controls. Use human review for clinical correctness — a clinician reviewing whether the generated note is clinically accurate is irreplaceable. Design the automation to reduce the volume of human review needed: automate the easy checks so reviewers spend their time only on the cases automation cannot judge.</div>
+      </details>
+
+      <details>
+        <summary>What is golden dataset testing and property-based testing? What is the difference?</summary>
+        <div class="answer">Golden dataset testing: run known inputs through the system and compare outputs against pre-approved expected results. Reliable for regression detection but requires maintaining a curated dataset and updating it when the model improves. Property-based testing: assert invariants that must always hold regardless of input — e.g., "the output document always contains exactly one 'treatment' section" or "no tooth number above 32 ever appears in the output." Combine both: golden datasets catch specific regressions; properties catch entire classes of failure.</div>
+      </details>
+
+      <details>
+        <summary>How do you track quality over time as the model improves — how do you prove the new model is better?</summary>
+        <div class="answer">Maintain a dashboard of key metrics per model version: WER, clinical entity accuracy, hallucination rate, latency P50/P95. Each release must show a metric improvement or at minimum no regression versus the previous version. Store the full results history so you can plot trends. For significant model changes, run an A/B comparison on a held-out test set. Clinical reviewer satisfaction scores (structured feedback from dentist beta users) complement the quantitative metrics.</div>
+      </details>
+
+      <details>
+        <summary>How would you set up a feedback loop so real-world errors feed back into test cases?</summary>
+        <div class="answer">Build a structured error reporting mechanism in the product — a "report an issue with this note" button that captures the audio, the generated output, and the clinician's correction. Each reported error is reviewed by QA: if it represents a new failure class, the audio (anonymised) is added to the test corpus with the correct output as the new ground truth. This closes the loop between production failures and regression tests, continuously strengthening the test suite with real-world cases.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-pink">
+    <div class="section-header">
+      <div class="section-icon">&#128172;</div>
+      <h2 id="dental-behavioural">Dental AI Role — Behavioural</h2>
+      <span class="count">4 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>Tell me about a time you tested a system where correctness was ambiguous or subjective.</summary>
+        <div class="answer">Use STAR. Show that you pushed back on subjectivity by defining objective criteria with stakeholders, involved domain experts in the definition of "correct," and built measurable proxies rather than accepting "it looks right" as a test result. The key message: ambiguity in acceptance criteria is a problem to solve, not a reason to skip testing.</div>
+      </details>
+
+      <details>
+        <summary>Have you ever had to advocate for quality in a product where the output "looked right" but had deeper issues?</summary>
+        <div class="answer">This tests your ability to communicate risk to non-technical stakeholders. Show that you can explain why something that looks correct at a surface level is still a quality or safety risk — e.g., a note that reads fluently but has the wrong tooth number. Demonstrate that you backed your concern with evidence (test data, metrics) rather than opinion, and that you escalated appropriately rather than just flagging and moving on.</div>
+      </details>
+
+      <details>
+        <summary>How would you handle a situation where a dentist reports the AI misheard a drug dosage?</summary>
+        <div class="answer">Treat it as a P1 clinical safety issue, not a standard bug. Immediately: reproduce using the same audio if available, assess how widespread the failure class is (is it just this dosage or any dosage?), notify the clinical and product leads, and determine whether existing notes need to be reviewed. In parallel, add the audio sample to the test corpus. A drug dosage error is not a UX bug — it is a patient safety event that may trigger regulatory notification obligations.</div>
+      </details>
+
+      <details>
+        <summary>Tell me about working with a product that had compliance or regulatory constraints.</summary>
+        <div class="answer">Focus on: how you adapted your process to meet compliance requirements (traceability, documented evidence, formal sign-off), how you balanced compliance overhead with delivery speed, and any time you identified a compliance gap and escalated it. Show awareness that compliance is not just a checklist but a continuous responsibility — you do not ship first and fix compliance later in a healthcare context.</div>
+      </details>
+
+    </div>
+  </section>
+
+
+<!-- ══════════════════════════════════════════
+     PART 4 — QUESTIONS TO ASK OVERJET / DENTALBEE
+     ══════════════════════════════════════════ -->
+
+  <section class="theme-blue">
+    <div class="section-header">
+      <div class="section-icon">&#127970;</div>
+      <h2 id="questions-product-technology">About the Product &amp; Technology</h2>
+      <span class="count">7 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>What is the current split between Overjet's radiograph AI and the DentalBee note-taking product — are they converging into a single platform?</summary>
+        <div class="answer">Understanding whether the two products share infrastructure, a single data model, or even a common UI will tell you a lot about the technical complexity of the role and how tightly the two QA workstreams are coupled.</div>
+      </details>
+
+      <details>
+        <summary>Which speech-to-text engine powers DentalBee — is it an off-the-shelf provider (Azure, Whisper, Deepgram) or an in-house model? And is fine-tuning on dental terminology already in place?</summary>
+        <div class="answer">The answer shapes the entire testing strategy: an off-the-shelf model means testing at the integration boundary; an in-house model means you also own the training data pipeline and model regression process.</div>
+      </details>
+
+      <details>
+        <summary>How does the product handle a dentist who code-switches mid-sentence — say, mixing clinical abbreviations with layman explanations to the patient?</summary>
+        <div class="answer">This is a technically hard problem. The answer reveals how mature the AI is and whether the team has thought about real-world dictation patterns vs. idealised test inputs.</div>
+      </details>
+
+      <details>
+        <summary>Is the transcription real-time (streaming) or batch (submitted after recording ends)? How does that affect the latency SLA you promise to practices?</summary>
+        <div class="answer">Streaming and batch have very different testing approaches — streaming requires testing partial outputs and correction windows; batch requires testing queuing, retry behaviour, and end-to-end latency from the dentist's perspective.</div>
+      </details>
+
+      <details>
+        <summary>What practice management systems (PMS) does DentalBee integrate with today — Dentrix, Eaglesoft, Carestream? How are those integrations tested?</summary>
+        <div class="answer">PMS integrations are often a major source of compatibility bugs. Understanding the integration surface tells you whether API contract testing and end-to-end integration tests against real PMS sandboxes are part of the QA scope.</div>
+      </details>
+
+      <details>
+        <summary>How does the product handle corrections — can a dentist edit the generated note and, if so, does that feedback loop back into training?</summary>
+        <div class="answer">An edit/correction workflow is a rich source of real-world signal. Knowing whether corrections are captured and used will tell you whether building a feedback-to-training pipeline is on the roadmap and therefore part of QA's future scope.</div>
+      </details>
+
+      <details>
+        <summary>Where does the patient audio live after transcription — is it retained, discarded, or optionally retained per practice? Who controls that decision?</summary>
+        <div class="answer">The answer has direct implications for compliance testing scope: data retention, deletion verification, and audit log testing all depend on the retention policy and who can configure it.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-teal">
+    <div class="section-header">
+      <div class="section-icon">&#128101;</div>
+      <h2 id="questions-team-role">About the Team &amp; Role</h2>
+      <span class="count">7 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>What does the QA team look like today — is there a dedicated QA function, or is quality shared across engineers? Who would I work most closely with?</summary>
+        <div class="answer">This tells you whether you are building a QA practice from scratch, joining an established team, or embedded as the sole QA in a cross-functional squad — three very different day-to-day experiences.</div>
+      </details>
+
+      <details>
+        <summary>How much of the current test automation is already in place, and how much would I be building from scratch?</summary>
+        <div class="answer">Understanding the starting point helps you gauge the ramp-up period and whether the role is primarily execution (maintaining an existing suite) or creation (designing the strategy and building the tooling).</div>
+      </details>
+
+      <details>
+        <summary>Do you have clinical advisors or dental professionals embedded in the product team who QA can consult for domain questions?</summary>
+        <div class="answer">Clinical domain expertise is a hard dependency for a dental AI product. If QA has no access to a dentist or dental nurse, evaluating output correctness becomes very difficult. The answer tells you whether that gap is already solved or something you would need to help address.</div>
+      </details>
+
+      <details>
+        <summary>What does a typical release cycle look like — how often do you ship, what is the gate process, and what does QA sign-off involve?</summary>
+        <div class="answer">A weekly ship cadence with lightweight sign-off is a very different role from a monthly regulated release with full traceability requirements. The answer sets your expectation for workload rhythm and process rigour.</div>
+      </details>
+
+      <details>
+        <summary>How does the team balance speed of iteration — given that you are competing in a fast-moving AI market — with the quality bar required in a clinical setting?</summary>
+        <div class="answer">This is the central tension of the role. The answer reveals the company's philosophy and will tell you whether QA is seen as a partner in managing that tension or a gate to be worked around.</div>
+      </details>
+
+      <details>
+        <summary>What is the on-call or incident response expectation for this role, particularly if a clinical data issue is discovered in production?</summary>
+        <div class="answer">Healthcare software incidents can be patient-safety events. Understanding whether QA is in the incident rotation, and what the escalation path looks like, sets clear expectations before you accept the role.</div>
+      </details>
+
+      <details>
+        <summary>Is there an opportunity to visit or shadow a dental practice to understand the real workflow that the product sits inside?</summary>
+        <div class="answer">Understanding the clinical context firsthand is one of the highest-leverage things a QA engineer on this product can do. The company's answer reveals how seriously they take domain knowledge for the team.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-purple">
+    <div class="section-header">
+      <div class="section-icon">&#128295;</div>
+      <h2 id="questions-quality-process">About Quality &amp; Process</h2>
+      <span class="count">6 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>Do you currently track clinical entity accuracy as a metric — things like correct tooth numbers, procedure codes, and drug dosages — separately from general word error rate?</summary>
+        <div class="answer">This is a litmus test for QA maturity on a clinical AI product. Raw WER is insufficient; the answer tells you whether the team has already built the right measurement framework or whether that is work to be done.</div>
+      </details>
+
+      <details>
+        <summary>What is your golden dataset testing approach — how many annotated recordings do you have, who created the ground-truth labels, and how often is the dataset reviewed?</summary>
+        <div class="answer">A well-maintained golden dataset is the backbone of regression testing for any AI product. The size, provenance, and maintenance cadence of the dataset tells you how mature the AI testing infrastructure is.</div>
+      </details>
+
+      <details>
+        <summary>How do production errors currently feed back into the test suite — is there a structured process for turning a reported transcription error into a new test case?</summary>
+        <div class="answer">A feedback loop from production bugs to test cases is a mark of a mature QA organisation. If the loop does not exist yet, this is an opportunity you could own — but you would want to know that before joining.</div>
+      </details>
+
+      <details>
+        <summary>How do you handle HIPAA and UK GDPR compliance in your test environments — what is the policy on using real patient audio in testing?</summary>
+        <div class="answer">A clear, enforced data classification policy for test environments is a basic compliance requirement. If the answer is vague, that is a compliance risk and a signal about the maturity of the regulated-software processes.</div>
+      </details>
+
+      <details>
+        <summary>Have you had any regulatory interactions — FDA, CQC, or similar — related to the AI output, and does QA have a role in producing evidence for those?</summary>
+        <div class="answer">Regulatory submissions require documented test evidence and traceability. If this is on the horizon, QA's scope and documentation requirements change significantly. Knowing this upfront prevents surprises.</div>
+      </details>
+
+      <details>
+        <summary>What does your CI/CD pipeline look like for the AI components — are model updates gated by automated quality checks before deployment, or is it more manual?</summary>
+        <div class="answer">Automated quality gates for model updates (not just application code) are the gold standard. The answer tells you how much CI/CD infrastructure work is still ahead and whether that is something you would be involved in building.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-green">
+    <div class="section-header">
+      <div class="section-icon">&#127758;</div>
+      <h2 id="questions-company-growth">About the Company &amp; Growth</h2>
+      <span class="count">6 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>Overjet raised significant Series B funding and DentalBee is a relatively new product line — what is the current revenue focus and where is the company prioritising growth over the next 12 months?</summary>
+        <div class="answer">Understanding the business priority tells you whether this is a "quality at all costs" environment or a "move fast and expand" phase — and therefore what your real day-to-day priority will be as a QA hire.</div>
+      </details>
+
+      <details>
+        <summary>How does DentalBee sit within Overjet's broader strategy — is it a flagship product, an add-on to the radiograph AI, or a separate business unit?</summary>
+        <div class="answer">The answer affects job security, resource allocation, and whether the role is likely to grow or be absorbed. A flagship product gets investment; an add-on may be de-prioritised if the core business shifts.</div>
+      </details>
+
+      <details>
+        <summary>What markets are you currently active in — US only, or also UK/Europe — and does that affect the compliance landscape you are working within?</summary>
+        <div class="answer">US + EU means HIPAA and GDPR simultaneously, which is a meaningful difference in compliance testing scope. Knowing the geographic footprint sets expectations for the regulatory complexity you would be managing.</div>
+      </details>
+
+      <details>
+        <summary>Who are the main competitors in the dental AI note-taking space and how do you differentiate — is it accuracy, integration depth, or something else?</summary>
+        <div class="answer">Knowing the competitive differentiation tells you what quality attributes matter most to the business — if accuracy is the differentiator, QA's role in maintaining that is strategically important; if it is integrations, integration testing becomes the critical workstream.</div>
+      </details>
+
+      <details>
+        <summary>What does success look like in this role at 6 months and at 12 months — how will my impact be measured?</summary>
+        <div class="answer">A direct question that surfaces expectations before you start. Vague answers ("just keep quality high") are a red flag; specific answers ("reduce production-reported transcription errors by X%") show the team has thought clearly about the role's purpose.</div>
+      </details>
+
+      <details>
+        <summary>How does the company support professional development — are there opportunities to attend healthcare or test automation conferences, or to gain compliance certifications relevant to the domain?</summary>
+        <div class="answer">Healthcare-adjacent QA has a specific set of valuable credentials (CSTE, ISO 13485 familiarity, HIPAA training). A company that invests in this signals it takes the regulated-software aspect of the role seriously.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="theme-orange">
+    <div class="section-header">
+      <div class="section-icon">&#128161;</div>
+      <h2 id="questions-closing-culture">Closing &amp; Culture</h2>
+      <span class="count">4 questions</span>
+    </div>
+    <div class="qa-list">
+
+      <details>
+        <summary>What does the engineering culture look like — is QA a first-class citizen in sprint planning and requirements review, or is it brought in later in the cycle?</summary>
+        <div class="answer">Shift-left culture means QA has real influence over quality before code is written. If QA is only brought in at the end, you will spend most of your time firefighting rather than preventing bugs — and your impact will be lower than your capability.</div>
+      </details>
+
+      <details>
+        <summary>What has been the biggest quality challenge the team has faced in the last 6 months, and how was it resolved?</summary>
+        <div class="answer">A candid answer to this question is one of the best signals you can get about the team's honesty, technical maturity, and ability to learn from mistakes. Evasive or perfect answers should prompt further probing.</div>
+      </details>
+
+      <details>
+        <summary>Is there anything about my background or the answers I gave today that you would like me to address or expand on?</summary>
+        <div class="answer">An invitation for the interviewer to surface any doubts while you are still in the room. It shows confidence and gives you a chance to correct any misimpressions before leaving. Always ask this at the end of the final interview.</div>
+      </details>
+
+      <details>
+        <summary>What do you personally find most exciting about working here right now — and what is the hardest part?</summary>
+        <div class="answer">The personal framing often produces a more honest answer than a company-level question. It also builds rapport and gives you insight into whether the interviewer's view of the role matches what was described in the job spec.</div>
+      </details>
+
+    </div>
+    <div class="tip-box">
+      <strong>Tip:</strong> You do not need to ask all of these. Pick 3–4 that feel most natural after the conversation. Prioritise the ones in areas that were <strong>not</strong> covered during the interview — you want to signal curiosity, not repeat what was already discussed. Always end with the "anything you'd like me to address?" question.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Generated 2026-05-14 &mdash; Windows Calculator SDET Interview Prep &amp; Dental AI Role Prep</p>
+</footer>
+
+<script>
+  (function () {
+    const links = document.querySelectorAll('.nav-link');
+    const sections = Array.from(document.querySelectorAll('section[id]'));
+
+    function activate() {
+      let active = '';
+      sections.forEach(function (sec) {
+        if (sec.getBoundingClientRect().top <= 100) active = sec.id;
+      });
+      links.forEach(function (l) {
+        l.classList.toggle('active', l.getAttribute('href') === '#' + active);
+      });
+    }
+
+    window.addEventListener('scroll', activate, { passive: true });
+    activate();
+  })();
+</script>
+
+</body>
+</html>
